@@ -1,0 +1,43 @@
+﻿<!-- Services Section -->
+<section id="services" class="services section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Categories</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+    </div><!-- End Section Title -->
+	
+    <style>
+        /* Card hover effect and subtle shadow */
+        .card-hover {
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        .card-img-fixed {
+            object-fit: cover;
+            height: 200px;
+        }
+    </style>
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <!-- Category card (duplicate this column for more categories) -->
+            <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <a href="#" class="text-decoration-none text-body">
+                    <div class="card card-hover h-100 border-0">
+                        <img src="https://images-cdn.ubuy.co.in/6613cb75a323b407bd014d6e-kaoayi-kids-clothing-for-boy-spring.jpg"
+                             class="card-img-top card-img-fixed" alt="Kids clothing" />
+                        <div class="card-body">
+                            <h5 class="card-title">Lorem Ipsum</h5>
+                            <p class="card-text text-muted">Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- End Service Item -->

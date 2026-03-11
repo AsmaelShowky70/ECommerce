@@ -1,0 +1,52 @@
+@model List<TbOrder>
+
+<h2 class="mb-3">Orders</h2>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Order #</th><th>User</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.User.Email</td>
+            <td>@item.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@item.TotalAmount.ToString("0.##") EGP</td>
+            <td>@item.Status</td>
+            <td>
+                <form asp-action="UpdateStatus" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <select name="status" class="form-select form-select-sm">
+                        @if (item.Status == "Pending")
+                        {
+                            <option value="Pending" selected>Pending</option>
+                        }
+                        else
+                        {
+                            <option value="Pending">Pending</option>
+                        }
+
+                        @if (item.Status == "In Transit")
+                        {
+                            <option value="In Transit" selected>In Transit</option>
+                        }
+                        else
+                        {
+                            <option value="In Transit">In Transit</option>
+                        }
+
+                        @if (item.Status == "Delivered")
+                        {
+                            <option value="Delivered" selected>Delivered</option>
+                        }
+                        else
+                        {
+                            <option value="Delivered">Delivered</option>
+                        }
+                    </select>
+                    <button class="btn btn-sm btn-outline-primary">Save</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

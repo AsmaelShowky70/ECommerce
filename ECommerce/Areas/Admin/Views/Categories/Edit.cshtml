@@ -1,0 +1,12 @@
+@model TbCategory
+
+<h2 class="mb-3">Edit Category</h2>
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm border-0">
+    <div asp-validation-summary="All" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label class="form-label">Name</label><input asp-for="Name" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">Description</label><textarea asp-for="Description" class="form-control"></textarea></div>
+    <div class="mb-3"><label class="form-label">Photo Url</label><input asp-for="Photo" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">Or Upload New Photo</label><input type="file" name="photoFile" class="form-control" /></div>
+    <button class="btn btn-primary">Update</button>
+</form>

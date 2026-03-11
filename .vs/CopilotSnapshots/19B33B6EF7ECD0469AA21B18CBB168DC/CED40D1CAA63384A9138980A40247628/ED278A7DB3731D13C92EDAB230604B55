@@ -1,0 +1,18 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "EmailSettings": {
+    "Host": "smtp.gmail.com",
+    "Port": "587",
+    "EnableSsl": "true",
+    "SenderName": "Asmael Store",
+    "SenderEmail": "asmaelshoky70@gmail.com",
+    "UserName": "Asmael Shoky",
+    "SenderPassword": "your-app-password"
+  }
+}

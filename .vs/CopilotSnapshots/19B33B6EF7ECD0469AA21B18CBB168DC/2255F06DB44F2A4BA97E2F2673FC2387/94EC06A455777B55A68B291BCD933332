@@ -1,0 +1,132 @@
+﻿@model VmAdminDashboard
+
+<div class="admin-topbar mb-4">
+    <div>
+        <h3 class="mb-1">Welcome back, Admin</h3>
+        <p class="text-muted mb-0">Track your store performance in real time.</p>
+    </div>
+    <div class="admin-top-actions">
+        <input type="text" class="form-control" placeholder="Search..." />
+        <span class="admin-avatar">AD</span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <small>Total Users</small>
+            <h4>@Model.UsersCount</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <small>Total Products</small>
+            <h4>@Model.ProductsCount</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <small>Total Categories</small>
+            <h4>@Model.CategoriesCount</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <small>Total Orders</small>
+            <h4>@Model.OrdersTotal</h4>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="dashboard-panel h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Revenue Updates</h5>
+                <span class="badge bg-primary-subtle text-primary">Last 6 Months</span>
+            </div>
+            <canvas id="salesChart" height="110"></canvas>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="dashboard-panel h-100">
+            <h5 class="mb-3">Order Status</h5>
+            <canvas id="orderStatusChart" height="180"></canvas>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="dashboard-panel h-100">
+            <h5 class="mb-3">Products per Category</h5>
+            <canvas id="categoryChart" height="140"></canvas>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="dashboard-panel h-100">
+            <h5 class="mb-3">Quick Insights</h5>
+            <div class="insight-line">
+                <span>Delivered Orders</span>
+                <strong>@Model.OrdersDelivered</strong>
+            </div>
+            <div class="insight-line">
+                <span>In Transit Orders</span>
+                <strong>@Model.OrdersInTransit</strong>
+            </div>
+            <div class="insight-line">
+                <span>Pending Orders</span>
+                <strong>@(Model.OrdersTotal - Model.OrdersDelivered - Model.OrdersInTransit)</strong>
+            </div>
+            <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="btn btn-primary mt-3">Manage Orders</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const monthLabels = @Html.Raw(ViewBag.MonthLabels);
+    const monthlySales = @Html.Raw(ViewBag.MonthlySales);
+    const orderStatuses = @Html.Raw(ViewBag.OrderStatuses);
+    const categoryNames = @Html.Raw(ViewBag.CategoryNames);
+    const categoryProducts = @Html.Raw(ViewBag.CategoryProducts);
+
+    new Chart(document.getElementById('salesChart'), {
+        type: 'bar',
+        data: {
+            labels: monthLabels,
+            datasets: [{
+                label: 'Sales',
+                data: monthlySales,
+                borderRadius: 8,
+                backgroundColor: '#4f46e5'
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById('orderStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Delivered', 'In Transit', 'Pending'],
+            datasets: [{ data: orderStatuses, backgroundColor: ['#22c55e', '#0ea5e9', '#f59e0b'] }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'line',
+        data: {
+            labels: categoryNames,
+            datasets: [{
+                label: 'Products',
+                data: categoryProducts,
+                borderColor: '#06b6d4',
+                backgroundColor: 'rgba(6,182,212,.2)',
+                fill: true,
+                tension: .35
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>

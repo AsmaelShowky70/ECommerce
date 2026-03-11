@@ -1,0 +1,27 @@
+﻿using ECommerce.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.Areas.Admin.Controllers;
+
+[Area("Admin")]
+[Authorize(Roles = "Admin")]
+public class DashboardController : Controller
+{
+    private readonly SooqcomContext db = new();
+
+    public IActionResult Index()
+    {
+        var model = new VmAdminDashboard
+        {
+            UsersCount = db.TbUsers.Count(),
+            ProductsCount = db.TbProducts.Count(),
+            CategoriesCount = db.TbCategories.Count(),
+            OrdersTotal = db.TbOrders.Count(),
+            OrdersDelivered = db.TbOrders.Count(x => x.Status == "Delivered"),
+            OrdersInTransit = db.TbOrders.Count(x => x.Status == "In Transit")
+        };
+
+        return View(model);
+    }
+}

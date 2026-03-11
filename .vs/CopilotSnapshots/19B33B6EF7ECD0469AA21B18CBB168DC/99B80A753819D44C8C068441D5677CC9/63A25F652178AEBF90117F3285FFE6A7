@@ -1,0 +1,78 @@
+﻿using ECommerce.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using System.Runtime.Intrinsics.Arm;
+
+namespace ECommerce.Controllers
+{
+    public class HomeController : Controller
+    { 
+        SooqcomContext db = new SooqcomContext();
+
+        public IActionResult Index()
+        {
+
+            VmItems vm = new VmItems();
+
+            vm.Categories = db.TbCategories.ToList();
+            vm.Products = db.TbProducts.ToList();
+            return View(vm); ;
+        }
+
+        public IActionResult Category()
+        {
+            var categories = db.TbCategories.ToList();
+            return View(categories);
+        }
+        public IActionResult Products(int id)
+        {
+            var products = db.TbProducts.Where(x=>x.CatId==id).ToList();
+            return View(products);
+        }
+        [HttpGet]
+        public IActionResult ProductSearch(string xname)
+        {
+            // حماية الكود من التوقف إذا كان مربع البحث فارغاً
+            if (string.IsNullOrWhiteSpace(xname))
+            {
+                // إذا لم يكتب شيئاً، نعرض له كل المنتجات (أو يمكنك إرجاع قائمة فارغة حسب رغبتك)
+                var allProducts = db.TbProducts.ToList();
+                return View(allProducts);
+            }
+
+            // البحث بأمان
+            var products = db.TbProducts.Where(x => x.Name.Contains(xname)).ToList();
+            return View(products);
+        }
+        // هذه الدالة مسؤولة عن عرض صفحة اتصل بنا فقط
+        [HttpGet]
+        public IActionResult Contact()
+        {
+            return View();
+        }
+
+        // هذه الدالة مسؤولة عن استقبال بيانات الفورم وحفظها
+        [HttpPost] // تم التغيير هنا من HttpGet إلى HttpPost
+        public IActionResult Contact(string Name, string Email, string Supject, string Description)
+        {
+            // شرط بسيط للتأكد من أن البيانات ليست فارغة قبل الحفظ
+            if (!string.IsNullOrWhiteSpace(Name) && !string.IsNullOrWhiteSpace(Email))
+            {
+                db.TbReviews.Add(new TbReview { Name = Name, Email = Email, Supject = Supject, Description = Description });
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+    }
+}

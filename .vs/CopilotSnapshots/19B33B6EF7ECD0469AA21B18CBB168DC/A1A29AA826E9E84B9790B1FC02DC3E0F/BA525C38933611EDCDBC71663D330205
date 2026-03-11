@@ -1,0 +1,25 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Database": {
+    "AutoInitialize": true
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=db44180.public.databaseasp.net;Database=db44180;User Id=db44180;Password=Kx2%9B#nh_6F;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"
+  },
+  "EmailSettings": {
+    "Host": "smtp.gmail.com",
+    "Port": "587",
+    "EnableSsl": "true",
+    "SenderName": "Asmael Store",
+    "SenderEmail": "asmaelshoky70@gmail.com",
+    "UserName": "asmaelshoky70@gmail.com",
+    "SenderPassword": "Asmael01024275208@#$",
+    "UseFileEmailFallback": "true"
+  }
+}

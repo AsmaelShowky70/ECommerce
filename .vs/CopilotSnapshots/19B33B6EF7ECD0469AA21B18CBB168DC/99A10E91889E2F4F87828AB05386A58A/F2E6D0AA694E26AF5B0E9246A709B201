@@ -1,0 +1,33 @@
+﻿@model TbProduct
+
+<section class="section pt-5 mt-5">
+    <div class="container product-details-container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="details-image-wrapper h-100">
+                    <img src="@Model.Photo" class="img-fluid rounded-4 w-100" alt="@Model.Name" />
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="details-content h-100">
+                    <span class="badge bg-primary-subtle text-primary-emphasis mb-3">@Model.Cat.Name</span>
+                    <h2 class="mb-3">@Model.Name</h2>
+                    <h4 class="text-primary mb-4">@Model.Price.ToString("0.##") EGP</h4>
+                    <p class="text-muted mb-4">@Model.Description</p>
+
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline-block">
+                        <input type="hidden" name="productId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </form>
+
+                    <a asp-controller="Home" asp-action="ProductSearch" class="btn btn-outline-secondary btn-lg px-4 ms-2">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

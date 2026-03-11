@@ -1,0 +1,46 @@
+﻿.profileimage {
+    border-radius: 20%;
+    border: 7px solid white;
+    
+}
+/* تحديد ارتفاع ثابت وتوحيد شكل الصور */
+.portfolio-content .glightbox img {
+    width: 100%;
+    height: 250px; /* يمكنك تغيير هذا الرقم (مثلاً 300px) حسب ما يناسب تصميمك */
+    object-fit: cover; /* الأهم: يمنع تمطيط الصورة ويقص الزيادة */
+    object-position: center; /* يجعل التركيز دائماً على منتصف الصورة */
+}
+
+.header-search-form input {
+    min-width: 180px;
+}
+
+.product-card,
+.cart-item-card,
+.cart-summary-card,
+.product-details-container .details-content,
+.product-details-container .details-image-wrapper {
+    border-radius: 16px;
+}
+
+.product-details-container .details-content {
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+.product-details-container .details-image-wrapper {
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.cart-container h2,
+.cart-summary-card h4 {
+    font-weight: 700;
+}

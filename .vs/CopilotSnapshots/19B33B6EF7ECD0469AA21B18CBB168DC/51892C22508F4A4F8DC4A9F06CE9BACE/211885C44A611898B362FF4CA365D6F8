@@ -1,0 +1,88 @@
+﻿.profileimage {
+    border-radius: 20%;
+    border: 7px solid white;
+}
+
+/* تحديد ارتفاع ثابت وتوحيد شكل الصور */
+.portfolio-content .glightbox img {
+    width: 100%;
+    height: 250px; /* يمكنك تغيير هذا الرقم (مثلاً 300px) حسب ما يناسب تصميمك */
+    object-fit: cover; /* الأهم: يمنع تمطيط الصورة ويقص الزيادة */
+    object-position: center; /* يجعل التركيز دائماً على منتصف الصورة */
+}
+
+.product-card,
+.cart-item-card,
+.cart-summary-card,
+.product-details-container .details-content,
+.product-details-container .details-image-wrapper {
+    border-radius: 16px;
+}
+
+.product-details-container .details-content {
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+.product-details-container .details-image-wrapper {
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.details-thumbnails {
+    max-width: 100px;
+}
+
+.thumb-btn {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.thumb-btn img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    display: block;
+}
+
+.thumb-btn.active,
+.thumb-btn:hover {
+    border-color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.cart-container h2,
+.cart-summary-card h4 {
+    font-weight: 700;
+}
+
+.payment-method-card {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.payment-method-card input {
+    margin: 0;
+}
+
+.payment-method-card.active {
+    border-color: #0d6efd;
+    background-color: #f3f8ff;
+}

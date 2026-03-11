@@ -1,0 +1,63 @@
+﻿using ECommerce.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace ECommerce.Controllers
+{
+    public class CartController : Controller
+    {
+        private readonly SooqcomContext db = new SooqcomContext();
+        private const string CurrentUserId = "guest";
+
+        public IActionResult Index()
+        {
+            var items = db.TbCarts
+                .Include(x => x.Product)
+                .Where(x => x.UserId == CurrentUserId)
+                .ToList();
+
+            return View(items);
+        }
+
+        [HttpPost]
+        public IActionResult Add(int productId)
+        {
+            var product = db.TbProducts.FirstOrDefault(x => x.Id == productId);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            var existingItem = db.TbCarts.FirstOrDefault(x => x.UserId == CurrentUserId && x.ProductId == productId);
+            if (existingItem == null)
+            {
+                db.TbCarts.Add(new TbCart
+                {
+                    UserId = CurrentUserId,
+                    ProductId = productId,
+                    Qty = 1
+                });
+            }
+            else
+            {
+                existingItem.Qty += 1;
+            }
+
+            db.SaveChanges();
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public IActionResult Remove(int id)
+        {
+            var item = db.TbCarts.FirstOrDefault(x => x.Id == id && x.UserId == CurrentUserId);
+            if (item != null)
+            {
+                db.TbCarts.Remove(item);
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+    }
+}

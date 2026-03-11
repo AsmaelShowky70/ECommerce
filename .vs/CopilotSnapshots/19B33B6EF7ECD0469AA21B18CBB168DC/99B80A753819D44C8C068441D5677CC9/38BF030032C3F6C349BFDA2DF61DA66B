@@ -1,0 +1,12 @@
+﻿.profileimage {
+    border-radius: 20%;
+    border: 7px solid white;
+    
+}
+/* تحديد ارتفاع ثابت وتوحيد شكل الصور */
+.portfolio-content .glightbox img {
+    width: 100%;
+    height: 250px; /* يمكنك تغيير هذا الرقم (مثلاً 300px) حسب ما يناسب تصميمك */
+    object-fit: cover; /* الأهم: يمنع تمطيط الصورة ويقص الزيادة */
+    object-position: center; /* يجعل التركيز دائماً على منتصف الصورة */
+}

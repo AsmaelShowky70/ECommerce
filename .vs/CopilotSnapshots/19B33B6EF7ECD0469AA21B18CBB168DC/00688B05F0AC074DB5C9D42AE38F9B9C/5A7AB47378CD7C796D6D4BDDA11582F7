@@ -1,0 +1,31 @@
+﻿using ECommerce.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.Areas.Admin.Controllers;
+
+[Area("Admin")]
+[Authorize(Roles = "Admin")]
+public class ReviewsController : Controller
+{
+    private readonly SooqcomContext db = new();
+
+    public IActionResult Index()
+    {
+        var messages = db.TbReviews.OrderByDescending(x => x.Id).ToList();
+        return View(messages);
+    }
+
+    [HttpPost]
+    public IActionResult Delete(int id)
+    {
+        var message = db.TbReviews.FirstOrDefault(x => x.Id == id);
+        if (message != null)
+        {
+            db.TbReviews.Remove(message);
+            db.SaveChanges();
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+}

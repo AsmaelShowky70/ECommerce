@@ -1,0 +1,25 @@
+@model List<TbUser>
+
+<h2 class="mb-3">Users</h2>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FullName</td>
+            <td>@item.Email</td>
+            <td>@(item.IsAdmin ? "Admin" : "User")</td>
+            <td>
+                @if (!item.IsAdmin)
+                {
+                    <form asp-action="MakeAdmin" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-sm btn-outline-success">Make Admin</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

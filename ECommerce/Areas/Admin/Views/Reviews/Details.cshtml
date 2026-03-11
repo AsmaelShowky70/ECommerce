@@ -1,0 +1,44 @@
+@model VmReviewReply
+
+<h2 class="mb-3">Message Details</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="mb-3">Customer Message</h5>
+            <p><strong>Name:</strong> @Model.CustomerName</p>
+            <p><strong>Email:</strong> @Model.CustomerEmail</p>
+            <p><strong>Subject:</strong> @Model.CustomerSubject</p>
+            <p><strong>Message:</strong><br />@Model.CustomerMessage</p>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="mb-3">Reply by Email</h5>
+            <form asp-action="Reply" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                <input asp-for="ReviewId" type="hidden" />
+                <div class="mb-3">
+                    <label class="form-label">To</label>
+                    <input asp-for="CustomerEmail" class="form-control" readonly />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Subject</label>
+                    <input asp-for="ReplySubject" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Message</label>
+                    <textarea asp-for="ReplyBody" class="form-control" rows="6"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Reply</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>

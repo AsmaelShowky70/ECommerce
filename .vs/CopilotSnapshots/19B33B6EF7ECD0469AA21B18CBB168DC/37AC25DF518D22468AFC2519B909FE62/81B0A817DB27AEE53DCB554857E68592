@@ -1,0 +1,11 @@
+﻿@model VmAdminDashboard
+
+<h2 class="mb-4">Dashboard Reports</h2>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>Users</h6><h3>@Model.UsersCount</h3></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>Products</h6><h3>@Model.ProductsCount</h3></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>Categories</h6><h3>@Model.CategoriesCount</h3></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>Total Orders</h6><h3>@Model.OrdersTotal</h3></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>Delivered</h6><h3>@Model.OrdersDelivered</h3></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 p-3"><h6>In Transit</h6><h3>@Model.OrdersInTransit</h3></div></div>
+</div>

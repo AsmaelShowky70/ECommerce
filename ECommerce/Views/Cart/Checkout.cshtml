@@ -1,0 +1,115 @@
+@model List<TbCart>
+
+@{
+    var total = Model.Sum(x => x.Qty * x.Product.Price);
+}
+
+<section class="section pt-5 mt-5">
+    <div class="container checkout-container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm p-4">
+                    <h3 class="mb-3">Checkout</h3>
+
+                    @if (TempData["CheckoutError"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["CheckoutError"]</div>
+                    }
+
+                    <form asp-controller="Cart" asp-action="Checkout" method="post" id="checkoutForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Payment Method</label>
+                            <div class="d-flex gap-3">
+                                <div class="payment-method-card active" data-target="visa-fields">
+                                    <input type="radio" name="paymentMethod" value="visa" checked />
+                                    <i class="bi bi-credit-card-2-front me-2"></i>Visa
+                                </div>
+                                <div class="payment-method-card" data-target="paypal-fields">
+                                    <input type="radio" name="paymentMethod" value="paypal" />
+                                    <i class="bi bi-paypal me-2"></i>PayPal
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="visa-fields">
+                            <div class="mb-3">
+                                <label class="form-label">Cardholder Name</label>
+                                <input type="text" name="cardName" class="form-control" placeholder="John Doe" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Card Number</label>
+                                <input type="text" name="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" name="expiryDate" class="form-control" placeholder="MM/YY" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">CVV</label>
+                                    <input type="password" name="cvv" class="form-control" placeholder="123" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="paypal-fields" class="d-none">
+                            <div class="mb-3">
+                                <label class="form-label">PayPal Email</label>
+                                <input type="email" name="paypalEmail" class="form-control" placeholder="you@example.com" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Pay Now</button>
+                            <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">Back to Cart</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm p-4 cart-summary-card">
+                    <h4 class="mb-3">Order Summary</h4>
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>@item.Product.Name x @item.Qty</span>
+                            <span>@(item.Product.Price * item.Qty) EGP</span>
+                        </div>
+                    }
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <strong>Total</strong>
+                        <strong class="text-primary">@total.ToString("0.##") EGP</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const methodCards = document.querySelectorAll('.payment-method-card');
+        const visaFields = document.getElementById('visa-fields');
+        const paypalFields = document.getElementById('paypal-fields');
+
+        methodCards.forEach(card => {
+            card.addEventListener('click', function () {
+                methodCards.forEach(x => x.classList.remove('active'));
+                this.classList.add('active');
+
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+
+                if (radio.value === 'visa') {
+                    visaFields.classList.remove('d-none');
+                    paypalFields.classList.add('d-none');
+                } else {
+                    visaFields.classList.add('d-none');
+                    paypalFields.classList.remove('d-none');
+                }
+            });
+        });
+    });
+</script>

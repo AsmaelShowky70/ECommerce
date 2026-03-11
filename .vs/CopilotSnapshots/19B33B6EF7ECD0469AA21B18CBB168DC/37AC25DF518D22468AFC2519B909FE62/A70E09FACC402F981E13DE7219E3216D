@@ -1,0 +1,21 @@
+﻿@model VmAdminProductForm
+
+<h2 class="mb-3">Create Product</h2>
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm border-0">
+    <div class="mb-3"><label class="form-label">Name</label><input asp-for="Product.Name" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">Description</label><textarea asp-for="Product.Description" class="form-control"></textarea></div>
+    <div class="mb-3"><label class="form-label">Price</label><input asp-for="Product.Price" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">Main Photo Url</label><input asp-for="Product.Photo" class="form-control" /></div>
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="Product.CatId" class="form-select">
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3"><label class="form-label">Additional Image Links (one per line)</label><textarea asp-for="ImageLinks" class="form-control"></textarea></div>
+    <div class="mb-3"><label class="form-label">Upload Images</label><input asp-for="ImageFiles" type="file" class="form-control" multiple /></div>
+    <button class="btn btn-primary">Save</button>
+</form>

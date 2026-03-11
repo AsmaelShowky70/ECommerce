@@ -1,0 +1,34 @@
+﻿@model List<TbProduct>
+<section id="services" class="services section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Products</h2>
+    </div><!-- End Section Title -->
+    <!-- Using Bootstrap utilities only: ratio for image aspect, shadow for elevation -->
+    
+    <div class="container">
+
+        <div class="row gy-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <a href="#" class="text-decoration-none text-body">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-4x3">
+                                <img src="@item.Photo"
+                                     class="img-fluid object-fit-cover rounded-top w-100 h-100" alt="Kids clothing" />
+                            </div>
+                            <div class="card-body">
+                                <center><h5 class="card-title">@item.Name</h5></center>
+                                <p class="card-text text-muted">@item.Description</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</section>
